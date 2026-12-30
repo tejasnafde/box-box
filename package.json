@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --maxWorkers=2 --exclude \".switchboard/**\"",
     "figures": "node dev/figures.ts",
+    "bench": "node dev/bench.ts",
     "check:screen": "node dev/screen.mjs"
   },
   "dependencies": {

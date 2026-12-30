@@ -113,7 +113,8 @@ export function readSource(pad: PadLike, s: Source | undefined): number {
   if (!s) return 0;
   if ('button' in s) {
     const b = pad.buttons[s.button];
-    return b ? Math.max(b.value || 0, b.pressed ? 1 : 0) : 0;
+    // Browsers call a trigger pressed from about a tenth of its pull, so the value comes first.
+    return b ? b.value || (b.pressed ? 1 : 0) : 0;
   }
   const v = pad.axes[s.axis];
   if (v === undefined || !Number.isFinite(v)) return 0;

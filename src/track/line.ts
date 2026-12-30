@@ -6,9 +6,13 @@ import type { CarParams, RacingLine, Track } from '../shared/types.ts';
 const G = 9.81;
 const AIR = 1.2;
 
+/** The path depends on the circuit alone; only the speeds depend on the car. */
+const known = new WeakMap<Track, Float64Array>();
+
 /** pace: share of the grip the line may use, 1 for all of it. */
 export function racingLine(track: Track, p: Readonly<CarParams>, pace = 0.92): RacingLine {
-  const offset = bend(track);
+  let offset = known.get(track);
+  if (!offset) known.set(track, (offset = bend(track)));
   const n = track.n;
   const px = new Float64Array(n), pz = new Float64Array(n);
   for (let i = 0; i < n; i++) {
