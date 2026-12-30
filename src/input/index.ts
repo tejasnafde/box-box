@@ -50,6 +50,8 @@ export class Input {
   private last: Partial<PadState> = {};
   private wheelRest: number[] | null = null;
   private repeat = 0;
+  /** The button that closed a panel must not also change gear: buttons wait until all are let go. */
+  private letGo = false;
 
   private readonly deps: InputDeps;
   constructor(canvas: HTMLElement, deps: InputDeps) {
@@ -60,8 +62,8 @@ export class Input {
       const action = KEY_ACTIONS[e.code];
       if (action && !e.repeat) this.actions.push(action);
       if (!DRIVE_KEYS.has(e.code)) return;
-      // Arrows still move a slider that has the focus.
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+      // Arrows still move a slider that has the focus. The letters go on driving.
+      if ((e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLElement && e.target.tagName === 'SUMMARY') && !e.code.startsWith('Key')) return;
       if (e.target instanceof HTMLButtonElement && e.code === 'Space') return;
       e.preventDefault();
       if (e.repeat) return;
@@ -170,6 +172,7 @@ export class Input {
     if (edge('start')) this.actions.push('menu');
     if (edge('select')) this.actions.push('tuning');
     if (this.panelOpen) {
+      this.letGo = true;
       const dirs = ['up', 'down', 'left', 'right'] as const;
       for (const d of dirs) if (edge(d)) this.actions.push(d);
       // Held left or right keeps moving a slider.
@@ -181,7 +184,10 @@ export class Input {
       }
       if (edge('south')) this.actions.push('press');
       if (edge('east')) this.actions.push('back');
+    } else if (this.letGo && (s.south || s.east || s.west || s.north || s.up || s.down || s.left || s.right)) {
+      this.last = s;
     } else {
+      this.letGo = false;
       if (edge('north') || edge('up')) this.actions.push('camera');
       if (edge('left')) this.actions.push('line');
       if (edge('right')) this.actions.push('stats');

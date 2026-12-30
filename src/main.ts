@@ -57,8 +57,12 @@ function start(): void {
       audio = createAudio(new AudioContext({ latencyHint: 'interactive' }));
     } catch { /* no sound device: drive in silence */ }
   }
-  void (audio?.ctx as AudioContext | undefined)?.resume();
+  wake();
+  // Browsers may not count a controller button as a wish for sound.
+  setTimeout(() => running && audio?.ctx.state === 'suspended' && hud.say('Press any key on the keyboard for sound', 5), 1200);
 }
+const wake = (): void => void (audio?.ctx as AudioContext | undefined)?.resume();
+for (const e of ['keydown', 'pointerdown'] as const) addEventListener(e, () => running && wake());
 function pause(): void {
   running = false;
   if (document.pointerLockElement) document.exitPointerLock();
@@ -79,6 +83,13 @@ const showTuning = (on: boolean): void => {
 const tuning = new Tuning(ui, settings, changed, () => showTuning(false));
 const menu = new Menu(ui, { s: settings, input, start, changed, tier: () => rebuild(), tuning: () => showTuning(true), car: () => sim.cars[0] });
 addEventListener('blur', () => running && !demo && pause());
+// With the mouse locked, browsers may keep the first Esc for themselves and only release the mouse.
+let mouseLostAt = -Infinity;
+document.addEventListener('pointerlockchange', () => {
+  if (document.pointerLockElement || !running || !tuning.root.hidden) return;
+  mouseLostAt = performance.now();
+  pause();
+});
 
 // Time against the best lap, taken every 10 m.
 let trace: number[] = [];
@@ -105,8 +116,8 @@ let lastFrame = last;
 function act(): void {
   for (const a of input.actions.splice(0)) {
     if (a === 'menu') {
-      if (menu.open) start();
-      else pause();
+      if (!menu.open) pause();
+      else if (performance.now() - mouseLostAt > 300) start(); // else the same Esc opened it
     } else if (a === 'tuning') showTuning(!!tuning.root.hidden);
     else if (a === 'back' && !tuning.root.hidden) showTuning(false);
     else if (a === 'back' && menu.open) start();

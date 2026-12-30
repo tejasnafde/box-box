@@ -61,6 +61,8 @@ export class Tuning {
     }
     const base = defaults().view;
     this.group('Camera', VIEW_SPECS.map(([key, label, min, max, step, help]) => ({ label, min, max, step, help, base: base[key], get: () => s.view[key], set: (v) => void (s.view[key] = v) })));
+    // After a drag the arrow keys belong to the car again.
+    this.root.addEventListener('pointerup', (e) => e.target instanceof HTMLInputElement && e.target.type === 'range' && e.target.blur());
     parent.append(this.root);
     this.fill();
   }
