@@ -6,7 +6,7 @@ import type { Motion } from './input/mapping.ts';
 import { rumbleFor } from './input/rumble.ts';
 import { Renderer, newPose, readPose } from './render/index.ts';
 import { load, save } from './settings.ts';
-import { DT, type CarParams, type InputCmd, type SimEvent } from './shared/types.ts';
+import { DT, neutralCmd, type CarParams, type InputCmd, type SimEvent } from './shared/types.ts';
 import { DEFAULTS, REDLINE, createSim, drive } from './sim/index.ts';
 import { motionOf } from './sim/hands.ts';
 import { getTrack, racingLine } from './track/index.ts';
@@ -205,4 +205,4 @@ function frame(now: number): void {
 requestAnimationFrame(frame);
 if (demo) start();
 // For the checks in dev/.
-Object.assign(window, { __bb: { sim, renderer, input, settings, get line() { return line; } } });
+Object.assign(window, { __bb: { sim, renderer, input, settings, wish: () => { const w = neutralCmd(); drive(sim.cars[0], racingLine(track, carParams, 0.72), track, carParams, w); return w; } } });

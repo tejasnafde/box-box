@@ -69,7 +69,9 @@ export class Tuning {
   show(d: Device): void {
     this.root.hidden = false;
     for (const [k, box] of this.device) box.open = k === d;
-    this.root.querySelector<HTMLElement>('button')?.focus();
+    const first = this.device.get(d)?.querySelector('input');
+    first?.focus({ preventScroll: true });
+    first?.closest('details')?.scrollIntoView({ block: 'start' });
   }
 
   private group(title: string, rows: Row[]): HTMLDetailsElement {

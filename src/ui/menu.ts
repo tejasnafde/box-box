@@ -94,7 +94,7 @@ export class Menu {
           row('Racing line', pick('On', s.line, () => void (s.line = true)), pick('Off', !s.line, () => void (s.line = false))),
           el('h2', {}, 'Picture and sound'),
           row('Camera', ...CAMERAS.map((c, i) => pick(['Chase', 'Above', 'Cockpit'][i] ?? c, s.camera === i, () => void (s.camera = i)))),
-          row('Picture', ...(['auto', 'light', 'balanced', 'full'] as const).map((t) => pick(t[0].toUpperCase() + t.slice(1), s.tier === t, () => { s.tier = t; this.d.tier(); }))),
+          row('Picture', ...(['auto', 'light', 'balanced', 'full'] as const).map((t) => pick({ auto: 'Auto', light: 'Light', balanced: 'Mid', full: 'Full' }[t], s.tier === t, () => { s.tier = t; this.d.tier(); }))),
           row('Volume', volume),
         )),
     );

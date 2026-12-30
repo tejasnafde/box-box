@@ -2,7 +2,7 @@
 
 An open-wheel racing game with photoreal cars and a parody grid. Free, not for money.
 Two goals, in this order: a friend who said "impossible" sits down and goes quiet, and then he keeps playing.
-Status: stage 1 starting. Written 30 December 2026.
+Status: stage 1 built, waiting for the owner to drive it. Written 30 December 2026.
 
 ## The first five minutes
 1. The game opens on the Budhu International Circuit, floodlit, just after rain. Slow broadcast shots of the cars, our own title music.

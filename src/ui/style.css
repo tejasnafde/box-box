@@ -71,3 +71,5 @@ button[aria-pressed=true] { background: var(--ink); color: #17181b; }
 .tuning details { border-top: 1px solid var(--line); } .tuning summary { font-weight: 600; font-size: 15px; padding: 10px 0; cursor: pointer; }
 @media (max-width: 700px) { .menu .cols { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+/* Speed and frame rate stay in sight while tuning. */
+#ui:has(.tuning:not([hidden])) :is(.dash, .stats) { right: 372px; }
