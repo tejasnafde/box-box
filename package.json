@@ -1,0 +1,28 @@
+{
+  "name": "box-box",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A free open-wheel racing game with a parody grid. Working title.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5210 --strictPort",
+    "play": "vite build && vite preview --port 5210 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --maxWorkers=2 --exclude \".switchboard/**\"",
+    "figures": "node dev/figures.ts",
+    "check:screen": "node dev/screen.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
