@@ -1,0 +1,6 @@
+{
+  "app": "box-box",
+  "releases": "https://github.com/tejasnafde/box-box/releases",
+  "publicKey": "MCowBQYDK2VwAyEACeidXCIIwyWM1DqgkhuXD+5iRTg+YbM1bxj+MydexDY=",
+  "minShell": "0.0.1"
+}

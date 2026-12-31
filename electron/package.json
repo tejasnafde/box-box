@@ -1,0 +1,21 @@
+{
+  "name": "box-box-desktop",
+  "productName": "Box Box",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Box Box, a free open-wheel racing game",
+  "author": "Box Box",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "mac": "node build-info.mjs && electron-builder --mac --publish never",
+    "win": "node build-info.mjs && electron-builder --win --x64 --publish never",
+    "linux": "node build-info.mjs && electron-builder --linux --x64 --publish never",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -7,7 +7,8 @@ None. The circuit, the car, the pictures on them and all sounds are made by the 
 | What | Where | Author | Licence |
 |---|---|---|---|
 | three.js | npm `three` | three.js authors | MIT |
-| Voidstrike | `src/shared/dmath.ts`, `src/input/pads.ts`, `src/render/pace.ts`, parts of `dev/` | Tejas Nafde | MIT |
+| Voidstrike | `src/shared/dmath.ts`, `src/input/pads.ts`, `src/render/pace.ts`, `electron/updater.mjs`, parts of `electron/` and `dev/` | Tejas Nafde | MIT |
+| Electron, with Chromium and Node.js | the desktop packages | OpenJS Foundation and the Chromium authors | MIT, BSD and others: `LICENSES.chromium.html` in each package |
 
 Build and test tools (Vite, TypeScript, vitest, Playwright) are not part of the game.
 
