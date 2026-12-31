@@ -13,6 +13,7 @@ Windows package. Tests: vitest.
 | `src/audio` | Engine, tyres, wind and kerbs, made in code |
 | `src/ui` | HUD, menu, tuning panel |
 | `src/main.ts` | Wiring and the frame loop only |
+| `electron` | The desktop application and its updater: `docs/DESKTOP.md` |
 
 ## A frame
 1. `input.poll()` turns the device in use into one `InputCmd`.

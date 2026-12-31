@@ -45,11 +45,14 @@ function rebuild(): void {
   renderer.rebuild(settings.tier, line, carParams);
 }
 
+/** The desktop application, when the game runs in it (electron/preload.cjs). */
+const shell = (window as { shell?: { driving(on: boolean): void } }).shell;
 let running = false;
 let audio: Audio | null = null;
 function start(): void {
   menu.hide();
   running = true;
+  shell?.driving(true);
   last = performance.now();
   canvas.focus();
   if (!audio) {
@@ -65,6 +68,7 @@ const wake = (): void => void (audio?.ctx as AudioContext | undefined)?.resume()
 for (const e of ['keydown', 'pointerdown'] as const) addEventListener(e, () => running && wake());
 function pause(): void {
   running = false;
+  shell?.driving(false);
   if (document.pointerLockElement) document.exitPointerLock();
   tuning.root.hidden = true;
   void (audio?.ctx as AudioContext | undefined)?.suspend();
@@ -112,6 +116,7 @@ const times: number[] = [];
 let work = 0;
 let statsT = 0;
 let lastFrame = last;
+let drawn = false;
 
 function act(): void {
   for (const a of input.actions.splice(0)) {
@@ -185,6 +190,10 @@ function frame(now: number): void {
   renderer.draw(prev, next, running ? owed / DT : 1, c, running ? dt : 0, settings.camera, settings.view, settings.line, input.lookBack, {
     gear: gearName(c.gear), speed: Math.round(motion.speed * 3.6), delta: delta === null ? '' : signed(delta), lights,
   });
+  if (!drawn) {
+    drawn = true;
+    console.info('[bb] drawn'); // the desktop application waits for this line
+  }
   hud.update(c, lights, delta, cmd.steer, cmd.throttle, cmd.brake, dt);
   volume = settings.muted ? 0 : settings.volume;
   audio?.update(c, events, running ? volume : 0, settings.camera === 2);
